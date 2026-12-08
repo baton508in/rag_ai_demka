@@ -1,0 +1,44 @@
+SQL И БАЗЫ ДАННЫХ
+
+База данных (БД) — место, где хранятся данные в организованном виде. Состоит из таблиц (table), строк (row) и столбцов (column).
+
+SQL
+
+SQL (Structured Query Language) — язык запросов к базам данных. Основные команды:
+- CREATE — создать таблицу
+- INSERT — добавить данные
+- SELECT — читать данные
+- UPDATE — изменить данные
+- DELETE — удалить данные
+
+Аббревиатура CRUD: Create, Read, Update, Delete.
+
+SQLITE
+
+SQLite — самая простая БД. Хранится в одном файле, не требует установки сервера, работает прямо из Python через модуль sqlite3 (встроен в Python).
+
+ПРИМЕР СОЗДАНИЯ ТАБЛИЦЫ
+
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    age INTEGER,
+    city TEXT
+);
+
+ПРИМЕР ДОБАВЛЕНИЯ ДАННЫХ
+
+INSERT INTO students (name, age, city) VALUES (?, ?, ?);
+
+Параметры (?) защищают от SQL-инъекций.
+
+ПРИМЕР ЧТЕНИЯ
+
+SELECT * FROM students WHERE city = 'Москва';
+SELECT COUNT(*) FROM students; -- посчитать количество
+
+ЗАДАНИЕ 2 НА ДЕМЭКЗАМЕНЕ
+
+Нужно создать БД с двумя таблицами:
+- raw_texts (исходные тексты)
+- clean_texts (предобработанные)
