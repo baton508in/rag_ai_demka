@@ -1,0 +1,60 @@
+ПРИМЕРЫ КОДА ДЛЯ ДЕМЭКЗАМЕНА
+
+ЗАГРУЗКА CSV
+
+import pandas as pd
+df = pd.read_csv("dataset.csv")
+
+ПРЕДОБРАБОТКА ТЕКСТА
+
+import re
+from pymorphy2 import MorphAnalyzer
+
+morph = MorphAnalyzer()
+
+def preprocess_text(text):
+    text = text.lower()
+    text = re.sub(r'[^а-яё\s]', '', text)
+    words = text.split()
+    words = [w for w in words if w not in stop_words and len(w) > 2]
+    words = [morph.parse(w)[0].normal_form for w in words]
+    return " ".join(words)
+
+ВЕКТОРИЗАЦИЯ
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+vectorizer = TfidfVectorizer(max_features=5000)
+X_train_vec = vectorizer.fit_transform(X_train)
+X_test_vec = vectorizer.transform(X_test)
+
+ВАЖНО: на тесте только transform, не fit_transform!
+
+ОБУЧЕНИЕ
+
+from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train_vec, y_train)
+
+ПРЕДСКАЗАНИЕ
+
+y_pred = model.predict(X_test_vec)
+
+МЕТРИКИ
+
+from sklearn.metrics import accuracy_score, f1_score
+
+accuracy_score(y_test, y_pred)
+f1_score(y_test, y_pred, average='weighted')
+
+СОХРАНЕНИЕ
+
+import joblib
+joblib.dump(model, "model.joblib")
+joblib.dump(vectorizer, "vectorizer.joblib")
+
+ЗАГРУЗКА
+
+model = joblib.load("model.joblib")
+vectorizer = joblib.load("vectorizer.joblib")
