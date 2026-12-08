@@ -1,0 +1,38 @@
+МАТРИЦА ОШИБОК И КАЛИБРОВКА
+
+МАТРИЦА ОШИБОК (CONFUSION MATRIX)
+
+Матрица ошибок — таблица, которая показывает, где именно модель ошибается. По строкам — реальные категории, по столбцам — предсказанные. По диагонали — правильные ответы, вне диагонали — ошибки.
+
+Построение:
+from sklearn.metrics import confusion_matrix
+cm = confusion_matrix(y_test, y_pred)
+
+Визуализация:
+import seaborn as sns
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues")
+
+Параметры:
+- annot=True — показывать числа в ячейках
+- fmt="d" — формат целых чисел
+- cmap="Blues" — цветовая схема
+
+КАЛИБРОВКА
+
+Калибровка — «настройка уверенности» модели. Без калибровки модель может сказать: «Я на 90% уверена», хотя реальная уверенность 60%. После калибровки вероятности становятся реалистичными.
+
+КОД КАЛИБРОВКИ
+
+from sklearn.calibration import CalibratedClassifierCV
+
+calibrated_model = CalibratedClassifierCV(
+    model,
+    method="isotonic",
+    cv=5
+)
+calibrated_model.fit(X_train_vec, y_train)
+
+СОХРАНЕНИЕ
+
+import joblib
+joblib.dump(calibrated_model, "models/calibrated_model.joblib")
